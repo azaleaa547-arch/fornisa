@@ -4,17 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Our Little Memories ♡</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  background: #fff5f7;
-  color: #795b65;
+  background: #fff4f7;
+  color: #795965;
   font-family: Georgia, serif;
   text-align: center;
 }
@@ -22,71 +24,158 @@ body {
 .container {
   max-width: 600px;
   margin: auto;
-  padding: 45px 20px;
+  padding: 35px 20px;
 }
 
-h1 {
-  color: #d58da5;
-  font-size: 32px;
-}
-
-.subtitle {
-  font-style: italic;
-  color: #a88991;
-}
+/* PEMBUKA */
 
 .heart {
-  color: #e9a1b8;
-  font-size: 25px;
+  color: #e99bb5;
+  font-size: 35px;
   animation: beat 1s infinite alternate;
 }
 
 @keyframes beat {
+  from { transform: scale(1); }
   to { transform: scale(1.3); }
+}
+
+h1 {
+  color: #d78ca6;
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #a98b96;
+  line-height: 1.7;
+}
+
+/* PEMBATAS */
+
+.line {
+  width: 70px;
+  height: 2px;
+  background: #e8b3c4;
+  margin: 25px auto;
+}
+
+/* PESAN */
+
+.message {
+  background: #ffe5ed;
+  padding: 25px 20px;
+  border-radius: 20px;
+  margin: 25px 0;
+  line-height: 1.9;
+}
+
+.message h2 {
+  color: #ce829e;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* GALERI FOTO */
+
+.gallery-title {
+  color: #cf88a1;
+  margin: 30px 0 10px;
+  font-size: 23px;
+}
+
+.gallery-subtitle {
+  font-size: 13px;
+  color: #ad929a;
+  margin-bottom: 25px;
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 30px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
 }
 
 .photo {
   background: white;
-  padding: 9px 9px 25px;
-  box-shadow: 0 4px 12px #d9b9c4;
-  border-radius: 3px;
+  padding: 9px 9px 22px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px #e6c8d1;
   transform: rotate(-2deg);
+  transition: 0.3s;
 }
 
 .photo:nth-child(even) {
   transform: rotate(2deg);
 }
 
+.photo:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
 .photo img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  display: block;
 }
 
 .caption {
+  margin-top: 12px;
   font-size: 12px;
-  margin-top: 10px;
+  color: #a77d8d;
 }
 
-.message {
-  background: #ffe8ef;
-  padding: 25px;
+/* KENANGAN */
+
+.love-note {
+  background: #fff;
+  border: 1px solid #f4d5df;
   border-radius: 18px;
+  padding: 25px 18px;
   margin-top: 35px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
+
+.love-note h2 {
+  color: #d58ca5;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.love-note p {
+  font-size: 14px;
+}
+
+/* PENUTUP */
 
 footer {
   margin-top: 35px;
+  color: #bd8b9c;
   font-size: 13px;
-  color: #bd8c9d;
+  line-height: 2;
+}
+
+footer .heart {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+/* HP */
+
+@media (max-width: 380px) {
+  .container {
+    padding: 25px 13px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .gallery {
+    gap: 10px;
+  }
 }
 </style>
 </head>
@@ -95,59 +184,120 @@ footer {
 
 <div class="container">
 
+  <!-- PEMBUKA -->
+
   <div class="heart">♡</div>
 
   <h1>Our Little Memories</h1>
 
   <p class="subtitle">
-    a little collection of moments worth keeping.
+    A little website filled with love,
+    happiness, and beautiful memories.
+  </p>
+
+  <div class="line"></div>
+
+  <!-- PESAN PEMBUKA -->
+
+  <div class="message">
+
+    <h2>For Nisa ♡</h2>
+
+    <p>
+      Hai Nisa! Ini ada sesuatu kecil
+      yang aku buat khusus buat kamu.
+      Semoga kamu suka ya!
+    </p>
+
+    <p>
+      Mungkin ini cuma sebuah website sederhana,
+      tapi semoga bisa jadi tempat kecil
+      untuk menyimpan kenangan kita.
+    </p>
+
+  </div>
+
+  <!-- GALERI FOTO -->
+
+  <h2 class="gallery-title">
+    Our Memories ♡
+  </h2>
+
+  <p class="gallery-subtitle">
+    Four pictures, countless memories.
   </p>
 
   <div class="gallery">
 
     <div class="photo">
-      <img src="foto1.jpg" alt="Memory 1">
+      <img src="foto1.jpg" alt="Kenangan pertama">
       <div class="caption">little moments ♡</div>
     </div>
 
     <div class="photo">
-      <img src="foto2.jpg" alt="Memory 2">
+      <img src="foto2.jpg" alt="Kenangan kedua">
       <div class="caption">happy memories</div>
     </div>
 
     <div class="photo">
-      <img src="foto3.jpg" alt="Memory 3">
-      <div class="caption">always remember</div>
+      <img src="foto3.jpg" alt="Kenangan ketiga">
+      <div class="caption">always together</div>
     </div>
 
     <div class="photo">
-      <img src="foto4.jpg" alt="Memory 4">
+      <img src="foto4.jpg" alt="Kenangan keempat">
       <div class="caption">precious days ♡</div>
     </div>
 
   </div>
 
-  <div class="message">
-    <h2>Thank you for everything ♡</h2>
+  <!-- PESAN AKHIR -->
 
-    <p>
-      Some moments may seem ordinary,
-      but having you in them makes
-      everything a little more special.
-    </p>
-
-    <p>
-      I hope we get to make
-      many more memories together.
-    </p>
+  <div class="love-note">
 
     <div class="heart">♡</div>
+
+    <h2>Thank You for Everything</h2>
+
+    <p>
+      Terima kasih sudah menjadi bagian
+      dari banyak cerita dan kenangan indah.
+    </p>
+
+    <p>
+      Semoga kita selalu punya alasan
+      untuk tertawa, bercerita,
+      dan menciptakan kenangan baru.
+    </p>
+
+    <p>
+      No matter how much time passes,
+      I hope these memories stay special.
+    </p>
+
+    <br>
+
+    <h2>With Love ♡</h2>
+
+    <p>
+      This little website is made
+      just for you, Nisa.
+    </p>
+
   </div>
 
+  <!-- FOOTER -->
+
   <footer>
-    made with love, just for you.
-    <br><br>
-    © Our Little Memories
+
+    <div class="heart">♡</div>
+
+    Made with love, just for you.
+
+    <br>
+
+    Our Little Memories © 2026
+
   </footer>
 
 </div>
