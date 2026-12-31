@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -138,6 +137,36 @@ h1 {
   font-size: 14px;
 }
 
+/* PESAN KHUSUS */
+.special-message {
+  background: #fff0f4;
+  border: 1px solid #f4d5df;
+  border-radius: 20px;
+  padding: 25px 20px;
+  margin-top: 35px;
+  line-height: 2;
+  box-shadow: 0 4px 12px #e6c8d1;
+}
+
+.special-message h2 {
+  color: #ce829e;
+  font-size: 22px;
+  margin: 15px 0 20px;
+}
+
+.special-message p {
+  color: #795965;
+  font-size: 14px;
+  text-align: justify;
+}
+
+.ending-heart {
+  color: #ec91b2;
+  font-size: 55px;
+  margin-top: 30px;
+  animation: beat 1s infinite alternate;
+}
+
 footer {
   margin-top: 35px;
   color: #bd8b9c;
@@ -148,6 +177,67 @@ footer {
 footer .heart {
   font-size: 25px;
   margin-bottom: 10px;
+}
+
+/* PASSWORD */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #fff4f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lock-box {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 25px;
+  width: 100%;
+  max-width: 350px;
+  box-shadow: 0 5px 20px #eacbd5;
+}
+
+.lock-box h2 {
+  color: #d78ca6;
+  margin: 15px 0;
+}
+
+.lock-box p {
+  color: #a98b96;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.lock-box input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e8b3c4;
+  border-radius: 12px;
+  margin: 20px 0 12px;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 5px;
+  outline: none;
+}
+
+.lock-box button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #e9a9bd;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#error {
+  display: none;
+  color: #d78ca6;
+  margin-top: 12px;
 }
 
 @media (max-width: 380px) {
@@ -167,6 +257,42 @@ footer .heart {
 </head>
 
 <body>
+
+<!-- PASSWORD AWAL -->
+<div class="lock-screen" id="lockScreen">
+
+  <div class="lock-box">
+
+    <div class="heart">♡</div>
+
+    <h2>Hello, Nisa! ♡</h2>
+
+    <p>
+      Ada sesuatu kecil yang sudah disiapkan
+      khusus buat kamu.
+      Masukkan tanggal lahir pembuat website ini
+      untuk membuka hadiah kecilmu.
+    </p>
+
+    <input
+      type="password"
+      id="birthdayCode"
+      placeholder="DDMMYYYY"
+      maxlength="8"
+      inputmode="numeric"
+      onkeydown="if(event.key === 'Enter') checkCode()"
+    >
+
+    <button onclick="checkCode()">
+      Open My Little Gift ♡
+    </button>
+
+    <p id="error">
+      Upss, kode belum tepat. Coba lagi ya! ♡
+    </p>
+
+  </div>
+</div>
 
 <div class="container">
 
@@ -206,8 +332,6 @@ footer .heart {
   <p class="gallery-subtitle">
     Four pictures, countless memories.
   </p>
-
-  <!-- GALERI FOTO YANG SUDAH DIPERBAIKI -->
 
   <div class="gallery">
 
@@ -270,6 +394,48 @@ footer .heart {
 
   </div>
 
+  <!-- LONG TEXT KHUSUS UNTUK NISA -->
+
+  <div class="special-message">
+
+    <div class="heart">♡</div>
+
+    <h2>A Special Message for You, Nisa ♡</h2>
+
+    <p>
+      haii alfatunisa, ternyata kau masih ingat tanggal lahir ku yah,
+      saya cuman mau bilang HAPPY NEW YEAR CANTIK 💞💖.
+      makasih sudah mau berteman, selalu ada, dan kau adalah teman
+      yang bisa dianggap saudaraku, saya betul" tulus mau berteman
+      sama kau, makasih juga sudah mengisi hari" ku selama di tolitoli,
+      ternyata sudah ada satu tahun lebih kita baku bawa selama di sana.
+      makasih sudah mau mendengar semua cerita serta keluh kesah ku
+      dan kau adalah orang pertama yang sangat" saya percaya.
+      saya berharap di tahun yang baru ini kita bisa menjadi lebih dekat
+      tanpa ada rasa iri dan tidak saling menganggap saingan satu sama lain.
+      semoga masalah" nanti yang akan terjadi tidak buat kita renggang
+      lama lagi. selamat menjalani hari-hari yang baik di tahun yang baru ini,
+      semoga tahun ini rezeki ortunya kita makin dilancarkan, kita berdua
+      dan ortunya kita diberikan kebahagiaan dunia dan akhirat, diberikan
+      kesehatan, dan bisa menjadi lebih baik lagi di tahun yang baru ini.
+      dan yang terakhir saya mau bilang JANGAN BOSAN NEH BERTEMAN
+      SAMA SAYA SAMPAI KAPANPUN ITU 😍🫂
+    </p>
+
+    <div class="ending-heart">
+      💗
+    </div>
+
+    <p style="text-align:center; color:#ce829e;">
+      Always keep our memories special ♡
+    </p>
+
+    <div class="ending-heart">
+      💗
+    </div>
+
+  </div>
+
   <footer>
 
     <div class="heart">♡</div>
@@ -283,6 +449,25 @@ footer .heart {
   </footer>
 
 </div>
+
+<script>
+function checkCode() {
+
+  const code =
+    document.getElementById("birthdayCode").value;
+
+  if (code === "23022010") {
+
+    document.getElementById("lockScreen").style.display = "none";
+
+  } else {
+
+    document.getElementById("error").style.display = "block";
+
+  }
+
+}
+</script>
 
 </body>
 </html>
